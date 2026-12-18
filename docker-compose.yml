@@ -21,14 +21,14 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: novacart-api
+    container_name: sparquill-shop-api
     restart: unless-stopped
     ports:
       - '3000:3000'
     environment:
       NODE_ENV: production
       PORT: 3000
-      APP_NAME: NovaCart
+      APP_NAME: Sparquill Shop
       APP_URL: http://localhost:3000
       API_PREFIX: api/v1
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/novacart?schema=public
@@ -43,7 +43,7 @@ services:
       ALLOWED_IMAGE_TYPES: image/jpeg,image/png,image/webp,image/gif
       CORS_ORIGINS: http://localhost:3000,http://localhost:3001,http://localhost:5173
       LOG_LEVEL: info
-      SEED_ADMIN_EMAIL: admin@novacart.com
+      SEED_ADMIN_EMAIL: admin@shop.sparquill.com
       SEED_ADMIN_PASSWORD: Admin@123456
     volumes:
       - uploads_data:/app/uploads

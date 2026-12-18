@@ -1,8 +1,8 @@
 {
-  "name": "novacart-be",
+  "name": "sparquill-shop-be",
   "version": "1.0.0",
-  "description": "NovaCart — production-ready NestJS eCommerce backend",
-  "author": "NovaCart",
+  "description": "Sparquill Shop API",
+  "author": "Sparquill Shop",
   "private": true,
   "license": "MIT",
   "scripts": {

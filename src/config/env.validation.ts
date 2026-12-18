@@ -22,7 +22,7 @@ export class EnvironmentVariables {
   PORT: number = 3000;
 
   @IsString()
-  APP_NAME: string = 'NovaCart';
+  APP_NAME: string = 'Sparquill Shop';
 
   @IsString()
   APP_URL: string;

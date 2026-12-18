@@ -12,13 +12,13 @@ export interface BrandEmailContext {
 }
 
 const COLORS = {
-  primary: '#2563EB',
-  primaryHover: '#1D4ED8',
-  ink: '#0F172A',
-  muted: '#64748B',
-  bg: '#F8FAFC',
+  primary: '#0F7A5F',
+  primaryHover: '#0B6650',
+  ink: '#16191D',
+  muted: '#5F6368',
+  bg: '#F7F6F2',
   card: '#FFFFFF',
-  border: '#E2E8F0',
+  border: '#E3E1DB',
 };
 
 function layout(ctx: BrandEmailContext, title: string, bodyHtml: string, cta?: { label: string; url: string }): string {
@@ -27,13 +27,13 @@ function layout(ctx: BrandEmailContext, title: string, bodyHtml: string, cta?: {
       <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:28px 0 8px;">
         <tr>
           <td align="center" bgcolor="${COLORS.primary}" style="border-radius:10px;">
-            <a href="${cta.url}" target="_blank" style="display:inline-block;padding:14px 28px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:10px;">
+            <a href="${cta.url}" target="_blank" style="display:inline-block;padding:14px 28px;font-family:Host Grotesk,Segoe UI,Arial,sans-serif;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:10px;">
               ${cta.label}
             </a>
           </td>
         </tr>
       </table>
-      <p style="margin:12px 0 0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;line-height:1.5;color:${COLORS.muted};word-break:break-all;">
+      <p style="margin:12px 0 0;font-family:Host Grotesk,Segoe UI,Arial,sans-serif;font-size:12px;line-height:1.5;color:${COLORS.muted};word-break:break-all;">
         Or copy this link:<br />
         <a href="${cta.url}" style="color:${COLORS.primary};">${cta.url}</a>
       </p>`
@@ -55,22 +55,22 @@ function layout(ctx: BrandEmailContext, title: string, bodyHtml: string, cta?: {
             <td style="padding:28px 32px 12px;border-bottom:1px solid ${COLORS.border};">
               <table role="presentation" cellspacing="0" cellpadding="0" border="0">
                 <tr>
-                  <td style="width:36px;height:36px;border-radius:10px;background:${COLORS.primary};color:#fff;font-family:Manrope,Inter,Arial,sans-serif;font-weight:700;font-size:14px;text-align:center;line-height:36px;">
-                    N
+                  <td style="width:36px;height:36px;border-radius:10px;background:${COLORS.primary};color:#fff;font-family:Host Grotesk,Arial,sans-serif;font-weight:700;font-size:14px;text-align:center;line-height:36px;">
+                    S
                   </td>
-                  <td style="padding-left:12px;font-family:Manrope,Inter,Arial,sans-serif;font-size:20px;font-weight:700;color:${COLORS.ink};letter-spacing:-0.02em;">
+                  <td style="padding-left:12px;font-family:Host Grotesk,Arial,sans-serif;font-size:20px;font-weight:700;color:${COLORS.ink};letter-spacing:-0.02em;">
                     ${ctx.appName}
                   </td>
                 </tr>
               </table>
-              <p style="margin:6px 0 0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:13px;color:${COLORS.muted};">
+              <p style="margin:6px 0 0;font-family:Host Grotesk,Segoe UI,Arial,sans-serif;font-size:13px;color:${COLORS.muted};">
                 Commerce, refined.
               </p>
             </td>
           </tr>
           <tr>
-            <td style="padding:28px 32px 32px;font-family:Inter,Segoe UI,Arial,sans-serif;color:${COLORS.ink};">
-              <h1 style="margin:0 0 12px;font-family:Manrope,Inter,Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.02em;color:${COLORS.ink};">
+            <td style="padding:28px 32px 32px;font-family:Host Grotesk,Segoe UI,Arial,sans-serif;color:${COLORS.ink};">
+              <h1 style="margin:0 0 12px;font-family:Host Grotesk,Arial,sans-serif;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-0.02em;color:${COLORS.ink};">
                 ${title}
               </h1>
               ${bodyHtml}
@@ -79,11 +79,11 @@ function layout(ctx: BrandEmailContext, title: string, bodyHtml: string, cta?: {
           </tr>
           <tr>
             <td style="padding:18px 32px;background:${COLORS.bg};border-top:1px solid ${COLORS.border};">
-              <p style="margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:12px;line-height:1.6;color:${COLORS.muted};">
+              <p style="margin:0;font-family:Host Grotesk,Segoe UI,Arial,sans-serif;font-size:12px;line-height:1.6;color:${COLORS.muted};">
                 Need help? Contact
                 <a href="mailto:${ctx.supportEmail}" style="color:${COLORS.primary};text-decoration:none;">${ctx.supportEmail}</a>
                 <br />
-                © ${new Date().getFullYear()} Novalith Labs · ${ctx.appName}
+                © ${new Date().getFullYear()} Sparquill · ${ctx.appName}
               </p>
             </td>
           </tr>

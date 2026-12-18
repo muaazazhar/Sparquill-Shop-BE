@@ -1,7 +1,7 @@
 export default () => ({
   nodeEnv: process.env.NODE_ENV || 'development',
   port: parseInt(process.env.PORT || '3000', 10),
-  appName: process.env.APP_NAME || 'NovaCart',
+  appName: process.env.APP_NAME || 'Sparquill Shop',
   appUrl: process.env.APP_URL || 'http://localhost:3000',
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
   apiPrefix: process.env.API_PREFIX || 'api/v1',
@@ -29,8 +29,8 @@ export default () => ({
   logLevel: process.env.LOG_LEVEL || 'info',
   mail: {
     apiKey: process.env.RESEND_API_KEY || '',
-    from: process.env.MAIL_FROM || 'NovaCart <noreply@novacart.app>',
-    supportEmail: process.env.MAIL_SUPPORT_EMAIL || 'support@novacart.app',
+    from: process.env.MAIL_FROM || 'Sparquill Shop <noreply@sparquill.com>',
+    supportEmail: process.env.MAIL_SUPPORT_EMAIL || 'admin@sparquill.com',
   },
   ai: {
     apiKey: process.env.OPENAI_API_KEY || '',

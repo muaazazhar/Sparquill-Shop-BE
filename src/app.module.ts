@@ -49,7 +49,7 @@ import { AiModule } from './modules/ai/ai.module';
       inject: [ConfigService],
       useFactory: (config: ConfigService) =>
         createLoggerConfig(
-          config.get<string>('appName') || 'NovaCart',
+          config.get<string>('appName') || 'Sparquill Shop',
           config.get<string>('logLevel') || 'info',
         ),
     }),

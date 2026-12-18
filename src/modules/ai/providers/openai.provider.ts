@@ -27,7 +27,7 @@ export class OpenAiProvider implements LlmProvider {
     } else {
       this.client = null;
       this.logger.warn(
-        'OPENAI_API_KEY is not set. Nova AI will use deterministic fallback responses.',
+        'OPENAI_API_KEY is not set. Shop assistant will use deterministic fallback responses.',
       );
     }
   }
@@ -43,7 +43,7 @@ export class OpenAiProvider implements LlmProvider {
   async complete(options: LlmCompletionOptions): Promise<string> {
     if (!this.client) {
       throw new ServiceUnavailableException(
-        'Nova AI LLM provider is not configured. Set OPENAI_API_KEY.',
+        'Shop assistant LLM provider is not configured. Set OPENAI_API_KEY.',
       );
     }
 
@@ -66,7 +66,7 @@ export class OpenAiProvider implements LlmProvider {
     } catch (error) {
       this.logger.error(`OpenAI completion failed: ${(error as Error).message}`);
       throw new ServiceUnavailableException(
-        `Nova AI request failed: ${(error as Error).message}`,
+        `Shop assistant request failed: ${(error as Error).message}`,
       );
     }
   }
@@ -74,7 +74,7 @@ export class OpenAiProvider implements LlmProvider {
   async *stream(options: LlmCompletionOptions): AsyncGenerator<string, void, unknown> {
     if (!this.client) {
       throw new ServiceUnavailableException(
-        'Nova AI LLM provider is not configured. Set OPENAI_API_KEY.',
+        'Shop assistant LLM provider is not configured. Set OPENAI_API_KEY.',
       );
     }
 
@@ -96,7 +96,7 @@ export class OpenAiProvider implements LlmProvider {
     } catch (error) {
       this.logger.error(`OpenAI stream failed: ${(error as Error).message}`);
       throw new ServiceUnavailableException(
-        `Nova AI stream failed: ${(error as Error).message}`,
+        `Shop assistant stream failed: ${(error as Error).message}`,
       );
     }
   }

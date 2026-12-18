@@ -20,7 +20,7 @@ export class PromptBuilderService {
 
   buildSystemPrompt(capability: string): string {
     return [
-      'You are Nova AI, the shopping assistant for NovaCart.',
+      'You are the shopping assistant for Sparquill Shop.',
       'You only use the product context provided in the user message.',
       'Never invent product details, prices, stock, or specifications.',
       'If information is missing, say clearly that it is not available in the catalog data.',

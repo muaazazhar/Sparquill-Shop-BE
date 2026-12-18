@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: novacart-api
+    name: sparquill-shop-api
     runtime: docker
     plan: starter
     healthCheckPath: /api/v1/health/live
@@ -10,7 +10,7 @@ services:
       - key: PORT
         value: 3000
       - key: APP_NAME
-        value: NovaCart
+        value: Sparquill Shop
       - key: API_PREFIX
         value: api/v1
       - key: DATABASE_URL

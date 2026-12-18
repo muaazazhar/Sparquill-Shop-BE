@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "NovaCart API",
-    "description": "NovaCart eCommerce backend collection",
+    "name": "Sparquill Shop API",
+    "description": "Sparquill Shop eCommerce backend collection",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -48,7 +48,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@novacart.com\",\n  \"password\": \"Admin@123456\"\n}"
+              "raw": "{\n  \"email\": \"admin@shop.sparquill.com\",\n  \"password\": \"Admin@123456\"\n}"
             },
             "url": "{{baseUrl}}/auth/login"
           }

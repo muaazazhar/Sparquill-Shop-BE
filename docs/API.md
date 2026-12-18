@@ -1,4 +1,4 @@
-# NovaCart API documentation
+# Sparquill Shop API documentation
 
 Base URL: `http://localhost:3000/api/v1`  
 Interactive docs: `http://localhost:3000/docs`
@@ -86,5 +86,5 @@ Product filters also support: `categoryId`, `brandId`, `status`, `isFeatured`, `
 
 ## Demo credentials (after seed)
 
-- Admin: `admin@novacart.com` / `Admin@123456`
+- Admin: `admin@shop.sparquill.com` / `Admin@123456`
 - Customer: `james.smith1@example.com` / `Customer@123`

@@ -1,6 +1,6 @@
-# NovaCart Backend
+# Sparquill Shop Backend
 
-Production-ready NestJS eCommerce API for **NovaCart**.
+Production-ready NestJS eCommerce API for **Sparquill Shop**.
 
 ## Stack
 
@@ -38,7 +38,7 @@ npm install
 
 ### 3. Configure PostgreSQL
 
-NovaCart uses **PostgreSQL** via Prisma. Your `.env` should point at a real `psql` database:
+Sparquill Shop uses **PostgreSQL** via Prisma. Your `.env` should point at a real `psql` database:
 
 ```bash
 DATABASE_URL=postgresql://postgres:root@127.0.0.1:5432/novacart?schema=public
@@ -79,7 +79,7 @@ npm run start:dev
 
 | Role | Email | Password |
 |------|-------|----------|
-| Super Admin | admin@novacart.com | Admin@123456 |
+| Super Admin | admin@shop.sparquill.com | Admin@123456 |
 | Customer | michael.miller7@example.com | Customer@123 |
 
 All seeded accounts are email-verified by default. New self-registered users must verify email before login.
@@ -116,7 +116,7 @@ prisma/
 docs/
   API.md
 postman/
-  NovaCart.postman_collection.json
+  Sparquill Shop.postman_collection.json
 ```
 
 ## Scripts
@@ -171,7 +171,7 @@ Set `DATABASE_URL` to your Neon connection string (include `?sslmode=require` wh
 
 - Swagger UI: `/docs`
 - Markdown reference: [docs/API.md](docs/API.md)
-- Postman: [postman/NovaCart.postman_collection.json](postman/NovaCart.postman_collection.json)
+- Postman: [postman/Sparquill Shop.postman_collection.json](postman/Sparquill Shop.postman_collection.json)
 
 ## Architecture notes
 

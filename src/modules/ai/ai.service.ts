@@ -32,7 +32,7 @@ export class AiService {
   ) {}
 
   async search(dto: AiSearchDto) {
-    this.logger.log(`Nova AI search: ${dto.query}`);
+    this.logger.log(`Shop assistant search: ${dto.query}`);
     const filters = await this.extractFilters(dto.query);
     filters.limit = dto.limit || 12;
 
@@ -49,7 +49,7 @@ export class AiService {
     );
 
     return {
-      message: 'Nova AI search complete',
+      message: 'Shop assistant search complete',
       data: {
         query: dto.query,
         filters,
@@ -76,7 +76,7 @@ export class AiService {
   }
 
   async recommend(dto: AiRecommendDto) {
-    this.logger.log(`Nova AI recommend: ${dto.query}`);
+    this.logger.log(`Shop assistant recommend: ${dto.query}`);
     const candidates = await this.productContext.searchByText(dto.query, 20);
     const pool = candidates.length
       ? candidates
@@ -106,7 +106,7 @@ export class AiService {
     const enriched = this.enrichRecommendations(parsed.recommendations, pool);
 
     return {
-      message: 'Nova AI recommendations ready',
+      message: 'Shop assistant recommendations ready',
       data: {
         query: dto.query,
         summary: parsed.summary,
@@ -133,7 +133,7 @@ export class AiService {
   }
 
   async compare(dto: AiCompareDto) {
-    this.logger.log(`Nova AI compare: ${dto.productIds.join(',')}`);
+    this.logger.log(`Shop assistant compare: ${dto.productIds.join(',')}`);
     const products = await this.productContext.getByIds(dto.productIds);
     if (products.length < 2) {
       throw new BadRequestException('At least two valid products are required for comparison');
@@ -149,7 +149,7 @@ export class AiService {
     );
 
     return {
-      message: 'Nova AI comparison ready',
+      message: 'Shop assistant comparison ready',
       data: {
         products,
         markdown,
@@ -168,7 +168,7 @@ export class AiService {
   }
 
   async productQa(dto: AiProductQaDto) {
-    this.logger.log(`Nova AI Q&A for product ${dto.productId}`);
+    this.logger.log(`Shop assistant Q&A for product ${dto.productId}`);
     const product = await this.productContext.getByIdOrThrow(dto.productId);
     const messages = this.prompts.buildProductQaPrompt(
       dto.question,
@@ -180,7 +180,7 @@ export class AiService {
     );
 
     return {
-      message: 'Nova AI product answer ready',
+      message: 'Shop assistant product answer ready',
       data: {
         productId: product.id,
         question: dto.question,
@@ -198,7 +198,7 @@ export class AiService {
   }
 
   async cartRecommend(userId: string, dto: AiCartRecommendDto) {
-    this.logger.log(`Nova AI cart recommendations for user ${userId}`);
+    this.logger.log(`Shop assistant cart recommendations for user ${userId}`);
     const cartProducts = await this.productContext.getCartProducts(userId);
     if (!cartProducts.length) {
       throw new BadRequestException('Your cart is empty. Add products before requesting cart recommendations.');
@@ -239,7 +239,7 @@ export class AiService {
     });
 
     return {
-      message: 'Nova AI cart recommendations ready',
+      message: 'Shop assistant cart recommendations ready',
       data: {
         cartProductIds: cartProducts.map((p) => p.id),
         summary: parsed.summary,
@@ -274,7 +274,7 @@ export class AiService {
   }
 
   async explainSpecs(dto: AiExplainSpecsDto) {
-    this.logger.log(`Nova AI explain specs for ${dto.productId}`);
+    this.logger.log(`Shop assistant explain specs for ${dto.productId}`);
     const product = await this.productContext.getByIdOrThrow(dto.productId);
     const messages = this.prompts.buildExplainSpecsPrompt(
       product,
@@ -286,7 +286,7 @@ export class AiService {
     );
 
     return {
-      message: 'Nova AI specification explanation ready',
+      message: 'Shop assistant specification explanation ready',
       data: {
         productId: product.id,
         explanation,
@@ -303,7 +303,7 @@ export class AiService {
   }
 
   async chat(dto: AiChatDto) {
-    this.logger.log(`Nova AI chat: ${dto.message.slice(0, 80)}`);
+    this.logger.log(`Shop assistant chat: ${dto.message.slice(0, 80)}`);
     const products = await this.productContext.searchByText(dto.message, 10);
     const pool = products.length ? products : await this.productContext.getFeatured(10);
     const messages = this.prompts.buildGeneralChatPrompt(dto.message, pool, dto.history);
@@ -312,7 +312,7 @@ export class AiService {
     );
 
     return {
-      message: 'Nova AI reply ready',
+      message: 'Shop assistant reply ready',
       data: {
         answer,
         products: pool,
@@ -489,7 +489,7 @@ export class AiService {
       reason: `Matches “${reasonHint}” based on catalog relevance and rating (${p.averageRating}).`,
       pros: [
         `Priced at $${p.price}`,
-        p.brand?.name ? `From ${p.brand.name}` : 'Available in NovaCart catalog',
+        p.brand?.name ? `From ${p.brand.name}` : 'Available in Sparquill Shop catalog',
         p.stock > 0 ? 'In stock' : 'Limited availability',
       ],
       cons: [
@@ -515,7 +515,7 @@ export class AiService {
         (p.averageRating ? ` (${p.averageRating}★)` : ''),
     );
     return [
-      `Here are NovaCart matches for “${query}”:`,
+      `Here are Sparquill Shop matches for “${query}”:`,
       ...lines,
       '',
       `Applied filters: ${JSON.stringify(filters)}`,

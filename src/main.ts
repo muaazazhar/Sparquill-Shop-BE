@@ -22,7 +22,7 @@ async function bootstrap() {
 
   const port = configService.get<number>('port') || 3000;
   const apiPrefix = configService.get<string>('apiPrefix') || 'api/v1';
-  const appName = configService.get<string>('appName') || 'NovaCart';
+  const appName = configService.get<string>('appName') || 'Sparquill Shop';
   const corsOrigins = configService.get<string[]>('cors.origins') || ['*'];
   const uploadDest = configService.get<string>('upload.dest') || './uploads';
 
@@ -54,7 +54,7 @@ async function bootstrap() {
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle(`${appName} API`)
-    .setDescription('Production-ready eCommerce backend API for NovaCart')
+    .setDescription('Production-ready eCommerce backend API for Sparquill Shop')
     .setVersion('1.0')
     .addBearerAuth()
     .addTag('Auth')
@@ -77,7 +77,7 @@ async function bootstrap() {
     .addTag('Collections')
     .addTag('Activity Logs')
     .addTag('Upload')
-    .addTag('Nova AI')
+    .addTag('Shop assistant')
     .addTag('Health')
     .build();
 

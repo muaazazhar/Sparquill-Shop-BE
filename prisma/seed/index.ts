@@ -164,9 +164,9 @@ async function seedUsers(roleMap: Record<string, string>) {
 
   const admin = await prisma.user.create({
     data: {
-      email: (process.env.SEED_ADMIN_EMAIL || 'admin@novacart.com').toLowerCase(),
+      email: (process.env.SEED_ADMIN_EMAIL || 'admin@shop.sparquill.com').toLowerCase(),
       password,
-      firstName: 'Nova',
+      firstName: 'Shop',
       lastName: 'Admin',
       phone: '+15550000001',
       isActive: true,
@@ -274,7 +274,7 @@ async function seedCatalog() {
           name,
           slug: slugify(`${name}-${category.slug || category.name}`),
           description: `${name} crafted for everyday performance. Designed with durable materials, thoughtful details, and a finish that fits modern lifestyles. Ideal for customers who want reliable quality without compromise.`,
-          shortDescription: `Shop ${name} — curated for NovaCart.`,
+          shortDescription: `${name} at Sparquill Shop.`,
           sku: `NC-${String(productIndex).padStart(5, '0')}`,
           price,
           compareAtPrice: compareAt,
@@ -287,15 +287,15 @@ async function seedCatalog() {
           averageRating: 0,
           reviewCount: 0,
           soldCount: Math.floor(rand() * 250),
-          tags: [category.name.toLowerCase().split(' ')[0], brand.name.toLowerCase(), 'novacart'],
+          tags: [category.name.toLowerCase().split(' ')[0], brand.name.toLowerCase(), 'sparquill'],
           specifications: {
             material: pick(['Aluminum', 'Cotton', 'Leather', 'Polymer', 'Steel', 'Ceramic']),
             warranty: pick(['1 year', '2 years', '6 months']),
             origin: pick(['USA', 'Italy', 'Japan', 'Germany', 'Canada']),
             color: pick(['Black', 'White', 'Navy', 'Oak', 'Silver', 'Rose']),
           },
-          metaTitle: `${name} | NovaCart`,
-          metaDescription: `Shop ${name} at NovaCart. Fast shipping and easy returns.`,
+          metaTitle: `${name} | Sparquill Shop`,
+          metaDescription: `Shop ${name} at Sparquill Shop. Fast shipping and easy returns.`,
           categoryId: category.id,
           brandId: brand.id,
           images: {
@@ -591,7 +591,7 @@ async function seedBannersAndCollections(products: { id: string }[]) {
       data: {
         name: def.name,
         slug: slugify(def.name),
-        description: `Curated ${def.name.toLowerCase()} from NovaCart.`,
+        description: `Curated ${def.name.toLowerCase()} from Sparquill Shop.`,
         image: getBannerImage(i),
         isActive: true,
         isFeatured: def.featured,
@@ -620,7 +620,7 @@ async function seedNotifications(users: { id: string }[]) {
       data: {
         userId: user.id,
         type: 'SYSTEM',
-        title: 'Welcome to NovaCart',
+        title: 'Welcome to Sparquill Shop',
         message: 'Thanks for joining. Enjoy curated products and exclusive offers.',
         createdAt: await daysAgo(60 + Math.floor(rand() * 20)),
       },
@@ -647,7 +647,7 @@ async function seedNotifications(users: { id: string }[]) {
           userId: user.id,
           type: 'ORDER',
           title: 'Order update',
-          message: 'Your recent NovaCart order has progressed. Track it anytime in Orders.',
+          message: 'Your recent Sparquill Shop order has progressed. Track it anytime in Orders.',
           isRead: rand() > 0.4,
           createdAt: await daysAgo(Math.floor(rand() * 21)),
         },
@@ -758,7 +758,7 @@ async function boostCatalogPopularity(products: any[]) {
 }
 
 async function main() {
-  console.log('🌱 Seeding NovaCart PostgreSQL database...');
+  console.log('🌱 Seeding Sparquill Shop PostgreSQL database...');
   await clearDatabase();
 
   const roleMap = await seedRolesAndPermissions();
@@ -794,12 +794,12 @@ async function main() {
       userId: users[0].id,
       action: 'IMPORT',
       module: 'system',
-      description: 'Database seeded with high-traffic demo data for NovaCart',
+      description: 'Database seeded with high-traffic demo data for Sparquill Shop',
     },
   });
 
   console.log('\n✅ Seed complete (PostgreSQL)');
-  console.log(`Admin: ${process.env.SEED_ADMIN_EMAIL || 'admin@novacart.com'} / ${process.env.SEED_ADMIN_PASSWORD || 'Admin@123456'}`);
+  console.log(`Admin: ${process.env.SEED_ADMIN_EMAIL || 'admin@shop.sparquill.com'} / ${process.env.SEED_ADMIN_PASSWORD || 'Admin@123456'}`);
   console.log('Customer demo: james.smith1@example.com / Customer@123');
 }
 

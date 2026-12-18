@@ -16,7 +16,7 @@ import {
   AiSearchDto,
 } from './dto/ai.dto';
 
-@ApiTags('Nova AI')
+@ApiTags('Shop assistant')
 @Controller('ai')
 @Throttle({ default: { limit: 20, ttl: 60000 } })
 export class AiController {
@@ -118,7 +118,7 @@ export class AiController {
   @Public()
   @Post('chat')
   @ApiOperation({
-    summary: 'General Nova AI shopping chat',
+    summary: 'General Shop assistant shopping chat',
     description: 'Conversational shopping help using catalog context. History limited to latest 10 messages.',
   })
   async chat(@Body() dto: AiChatDto, @Res({ passthrough: true }) res: Response) {

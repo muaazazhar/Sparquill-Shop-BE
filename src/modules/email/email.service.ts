@@ -20,15 +20,15 @@ export class EmailService {
     this.resend = apiKey ? new Resend(apiKey) : null;
     this.from =
       this.configService.get<string>('mail.from') ||
-      'NovaCart <noreply@novacart.app>';
+      'Sparquill Shop <noreply@sparquill.com>';
     this.brand = {
-      appName: this.configService.get<string>('appName') || 'NovaCart',
+      appName: this.configService.get<string>('appName') || 'Sparquill Shop',
       frontendUrl:
         this.configService.get<string>('frontendUrl') ||
         'http://localhost:5173',
       supportEmail:
         this.configService.get<string>('mail.supportEmail') ||
-        'support@novacart.app',
+        'admin@sparquill.com',
     };
 
     if (!this.resend) {
