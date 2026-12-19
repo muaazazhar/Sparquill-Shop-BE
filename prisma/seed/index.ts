@@ -521,7 +521,7 @@ async function seedOrders(users: any[], products: any[], coupons: any[]) {
   }
 }
 
-async function seedBannersAndCollections(products: { id: string }[]) {
+async function seedBannersAndCollections(products: { id: string; name: string }[]) {
   const banners = [
     {
       title: 'Summer Essentials',
@@ -570,22 +570,119 @@ async function seedBannersAndCollections(products: { id: string }[]) {
   }
 
   const collectionDefs = [
-    { name: 'Summer Essentials', featured: true },
-    { name: 'Best Sellers', featured: true },
-    { name: 'Wellness Month', featured: true },
-    { name: 'Home Refresh', featured: false },
-    { name: 'Gift Ideas', featured: true },
+    {
+      name: 'Summer Essentials',
+      featured: true,
+      description: 'Sun care, shoes and gear for hot days outside.',
+      image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1600&q=80',
+      products: [
+        'SPF 50 Daily Sunscreen',
+        'Canvas Sneakers Classic',
+        'Insulated Hiking Bottle',
+        'Portable Bluetooth Speaker',
+        'Waterproof Daypack 25L',
+        'Outdoor Badminton Set',
+        '4K Action Camera',
+        'Silk Blouse Everyday',
+        'Rose Water Toner',
+        'Coastal Fiction Anthology',
+        'Electrolyte Hydration Mix',
+        'Trail Running Shoes',
+      ],
+    },
+    {
+      name: 'Best Sellers',
+      featured: true,
+      description: 'The products shoppers buy most.',
+      image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80',
+      products: [
+        'Steering Wheel Cover Leather',
+        'Cashmere Scarf',
+        'Sci-Fi Odyssey Vol. 1',
+        'Waterproof Daypack 25L',
+        'Wireless Charging Pad',
+        'Insulated Hiking Bottle',
+        'Spice Collection Gift Box',
+        'Vitamin D3 Daily Support',
+        'Wall Mirror Round',
+        'Organic Cotton Bedding Set',
+        'Puzzle 1000 Pieces Landscape',
+        'Car Phone Mount Magnetic',
+      ],
+    },
+    {
+      name: 'Wellness Month',
+      featured: true,
+      description: 'Home workout gear, vitamins and things that help you sleep.',
+      image: 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=1600&q=80',
+      products: [
+        'Yoga Mat Extra Thick',
+        'Foam Roller Firm',
+        'Adjustable Dumbbell Pair',
+        'Resistance Band Set',
+        'Fitness Tracker Band',
+        'Matcha Green Tea Powder',
+        'Multivitamin Complete',
+        'Probiotic Daily Capsules',
+        'Omega-3 Fish Oil Softgels',
+        'Magnesium Complex Capsules',
+        'Sleep Support Herbal Blend',
+        'Mindful Living Journal',
+      ],
+    },
+    {
+      name: 'Home Refresh',
+      featured: false,
+      description: 'Bedding, lighting, storage and kitchen basics.',
+      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1600&q=80',
+      products: [
+        'Ceramic Table Lamp',
+        'Organic Cotton Bedding Set',
+        'Linen Throw Blanket',
+        'Wall Mirror Round',
+        'Scented Soy Candle Trio',
+        'Memory Foam Pillow',
+        'Modular Bookshelf',
+        'Steel Cookware Set',
+        'Acacia Cutting Board',
+        'Desk Organizer Bamboo',
+      ],
+    },
+    {
+      name: 'Gift Ideas',
+      featured: true,
+      description: 'Presents for kids, cooks, music fans and anyone hard to buy for.',
+      image: 'https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?auto=format&fit=crop&w=1600&q=80',
+      products: [
+        'Artisan Dark Chocolate Bar',
+        'Spice Collection Gift Box',
+        'Organic Honey Wildflower',
+        'Scented Soy Candle Trio',
+        'Leather Crossbody Bag',
+        'Eyeshadow Palette Nude',
+        'Wireless Noise-Cancelling Headphones',
+        'Smartwatch Pro Series',
+        'Vinyl Classics Remastered',
+        'Strategy Board Game Set',
+        'Wooden Train Set',
+        'Plush Companion Bear',
+      ],
+    },
   ];
 
   for (let i = 0; i < collectionDefs.length; i++) {
     const def = collectionDefs[i];
-    const selected = products.slice(i * 8, i * 8 + 12);
+    const selected = def.products.map((name) => {
+      const product = products.find((p) => p.name === name);
+      if (!product) throw new Error(`Collection product not seeded: ${name}`);
+      return product;
+    });
     await prisma.collection.create({
       data: {
         name: def.name,
         slug: slugify(def.name),
-        description: `Curated ${def.name.toLowerCase()} from Sparquill Shop.`,
-        image: getBannerImage(i),
+        description: def.description,
+        image: def.image,
         isActive: true,
         isFeatured: def.featured,
         sortOrder: i,
