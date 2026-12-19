@@ -11,6 +11,7 @@ import type {
 import { PromptBuilderService } from './prompt-builder.service';
 import { ProductContextService } from './product-context.service';
 import { OpenAiProvider } from './providers/openai.provider';
+import { rankByKeywords } from './rank-by-keywords';
 import type {
   AiCartRecommendDto,
   AiChatDto,
@@ -45,7 +46,7 @@ export class AiService {
     );
 
     const answer = await this.completeOrFallback(messages, () =>
-      this.fallbackSearchSummary(dto.query, filters, products),
+      this.fallbackSearchSummary(dto.query, products),
     );
 
     return {
@@ -71,7 +72,7 @@ export class AiService {
       dto.history,
     );
     yield* this.streamOrFallback(messages, () =>
-      this.fallbackSearchSummary(dto.query, filters, products),
+      this.fallbackSearchSummary(dto.query, products),
     );
   }
 
@@ -304,11 +305,11 @@ export class AiService {
 
   async chat(dto: AiChatDto) {
     this.logger.log(`Shop assistant chat: ${dto.message.slice(0, 80)}`);
-    const products = await this.productContext.searchByText(dto.message, 10);
+    const products = await this.findChatProducts(dto.message);
     const pool = products.length ? products : await this.productContext.getFeatured(10);
     const messages = this.prompts.buildGeneralChatPrompt(dto.message, pool, dto.history);
     const answer = await this.completeOrFallback(messages, () =>
-      this.fallbackSearchSummary(dto.message, { search: dto.message }, pool),
+      this.fallbackChatReply(dto.message, products, pool),
     );
 
     return {
@@ -322,11 +323,11 @@ export class AiService {
   }
 
   async *chatStream(dto: AiChatDto): AsyncGenerator<string> {
-    const products = await this.productContext.searchByText(dto.message, 10);
+    const products = await this.findChatProducts(dto.message);
     const pool = products.length ? products : await this.productContext.getFeatured(10);
     const messages = this.prompts.buildGeneralChatPrompt(dto.message, pool, dto.history);
     yield* this.streamOrFallback(messages, () =>
-      this.fallbackSearchSummary(dto.message, { search: dto.message }, pool),
+      this.fallbackChatReply(dto.message, products, pool),
     );
   }
 
@@ -441,7 +442,7 @@ export class AiService {
   ): AsyncGenerator<string> {
     if (!this.llm.isConfigured()) {
       const text = fallback();
-      for (const chunk of text.match(/.{1,40}/g) || [text]) {
+      for (const chunk of text.match(/[\s\S]{1,40}/g) || [text]) {
         yield chunk;
       }
       return;
@@ -500,26 +501,63 @@ export class AiService {
     }));
   }
 
+  private async findChatProducts(
+    message: string,
+  ): Promise<ProductContextItem[]> {
+    const { minPrice, maxPrice } = this.heuristicFilters(message);
+    // shortcut: ranks the 100 top-rated products in memory, move to database search when the catalog outgrows that
+    const products = await this.productContext.searchByFilters({
+      minPrice,
+      maxPrice,
+      limit: 100,
+    });
+    return rankByKeywords(message, products).slice(0, 10);
+  }
+
+  private fallbackChatReply(
+    message: string,
+    matches: ProductContextItem[],
+    popular: ProductContextItem[],
+  ): string {
+    if (!matches.length) {
+      return [
+        'I didn’t find a product for that. Tell me what you need, for example “yoga mat under $100”. These are popular right now:',
+        '',
+        ...this.productLines(popular),
+      ].join('\n');
+    }
+    if (
+      /\b(compare|vs|versus|difference)\b/i.test(message) &&
+      matches.length > 1
+    ) {
+      return this.fallbackComparisonMarkdown(matches.slice(0, 2));
+    }
+    return this.fallbackSearchSummary(message, matches);
+  }
+
   private fallbackSearchSummary(
     query: string,
-    filters: StructuredSearchFilters,
     products: ProductContextItem[],
   ): string {
     if (!products.length) {
-      return `I could not find catalog matches for “${query}” with filters ${JSON.stringify(filters)}. Try broadening the request.`;
+      return `I could not find catalog matches for “${query}”. Try broadening the request.`;
     }
-    const lines = products.slice(0, 5).map(
-      (p, i) =>
-        `${i + 1}. **${p.name}** — $${p.price}` +
-        (p.brand?.name ? ` by ${p.brand.name}` : '') +
-        (p.averageRating ? ` (${p.averageRating}★)` : ''),
-    );
     return [
       `Here are Sparquill Shop matches for “${query}”:`,
-      ...lines,
       '',
-      `Applied filters: ${JSON.stringify(filters)}`,
+      ...this.productLines(products),
     ].join('\n');
+  }
+
+  private productLines(products: ProductContextItem[]): string[] {
+    return products
+      .slice(0, 5)
+      .map(
+        (p, i) =>
+          `${i + 1}. **${p.name}**, $${p.price}` +
+          (p.brand?.name ? ` by ${p.brand.name}` : '') +
+          (p.averageRating ? ` (${p.averageRating}★)` : ''),
+      );
   }
 
   private fallbackRecommendationsJson(
@@ -535,6 +573,10 @@ export class AiService {
 
   private fallbackComparisonMarkdown(products: ProductContextItem[]): string {
     const headers = ['Attribute', ...products.map((p) => p.name)];
+    const [cheapest] = [...products].sort((a, b) => Number(a.price) - Number(b.price));
+    const [topRated] = [...products].sort(
+      (a, b) => Number(b.averageRating) - Number(a.averageRating),
+    );
     const row = (label: string, values: string[]) =>
       `| ${label} | ${values.join(' | ')} |`;
 
@@ -547,11 +589,7 @@ export class AiService {
       row('Stock', products.map((p) => String(p.stock))),
       row('Category', products.map((p) => p.category?.name || 'N/A')),
       '',
-      '### Verdict',
-      ...products.map(
-        (p) =>
-          `- **${p.name}**: Good if you want ${p.shortDescription || p.category?.name || 'this catalog option'} at $${p.price}.`,
-      ),
+      `Lowest price: **${cheapest.name}**. Highest rating: **${topRated.name}**.`,
     ];
     return lines.join('\n');
   }
