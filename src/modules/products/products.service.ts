@@ -67,11 +67,9 @@ export class ProductsService {
 
     let sortBy = defaultSortBy;
     let sortOrder = defaultSortOrder;
-    let isFeatured = query.isFeatured;
 
     switch (query.sort) {
       case 'featured':
-        isFeatured = true;
         sortBy = 'createdAt';
         sortOrder = 'desc';
         break;
@@ -116,8 +114,12 @@ export class ProductsService {
         : query.brandId
           ? { brandId: query.brandId }
           : {}),
+      ...(query.collection
+        ? { collections: { some: { collection: { slug: query.collection } } } }
+        : {}),
+      ...(query.inStock === 'true' ? { stock: { gt: 0 } } : {}),
       ...(query.status ? { status: query.status } : {}),
-      ...(isFeatured !== undefined ? { isFeatured } : {}),
+      ...(query.isFeatured !== undefined ? { isFeatured: query.isFeatured } : {}),
       ...(query.tag ? { tags: { has: query.tag } } : {}),
       ...(query.minPrice !== undefined || query.maxPrice !== undefined
         ? {
@@ -134,7 +136,12 @@ export class ProductsService {
         where,
         skip,
         take: limit,
-        orderBy: { [sortBy]: sortOrder },
+        orderBy: [
+          ...(query.sort === 'featured' ? [{ isFeatured: 'desc' as const }] : []),
+          { [sortBy]: sortOrder },
+          // Ties would otherwise repeat or skip products between pages.
+          { id: 'asc' },
+        ],
         include: {
           category: true,
           brand: true,

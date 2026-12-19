@@ -1,7 +1,14 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { ProductStatus } from '@prisma/client';
 import { Type } from 'class-transformer';
-import { IsBoolean, IsEnum, IsNumber, IsOptional, IsString } from 'class-validator';
+import {
+  IsBoolean,
+  IsEnum,
+  IsIn,
+  IsNumber,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 import { PaginationDto } from '../../../common/dto/pagination.dto';
 
 export class QueryProductDto extends PaginationDto {
@@ -23,6 +30,12 @@ export class QueryProductDto extends PaginationDto {
   @IsString()
   brand?: string;
 
+  /** Storefront collection slug */
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  collection?: string;
+
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
@@ -43,6 +56,12 @@ export class QueryProductDto extends PaginationDto {
   @Type(() => Boolean)
   @IsBoolean()
   isFeatured?: boolean;
+
+  // A string on purpose: @Type(() => Boolean) would turn 'false' into true.
+  @ApiPropertyOptional({ enum: ['true', 'false'] })
+  @IsOptional()
+  @IsIn(['true', 'false'])
+  inStock?: 'true' | 'false';
 
   @ApiPropertyOptional()
   @IsOptional()
