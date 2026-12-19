@@ -15,7 +15,7 @@ import {
   seededRandom,
   slugify,
 } from './data';
-import { getBannerImage, getBrandLogo, getCategoryImage, getProductImageUrls } from './images';
+import { getBannerImage, getBrandLogo, getCategoryImage, PRODUCT_PHOTOS } from './images';
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
@@ -266,8 +266,6 @@ async function seedCatalog() {
       const brand = brands[productIndex % brands.length];
       const price = money(minPrice, maxPrice);
       const compareAt = rand() > 0.5 ? Number((price * (1.1 + rand() * 0.35)).toFixed(2)) : null;
-      const imageCount = 3 + Math.floor(rand() * 3); // 3-5
-      const images = getProductImageUrls(category.name, productIndex, imageCount);
 
       const product = await prisma.product.create({
         data: {
@@ -299,12 +297,7 @@ async function seedCatalog() {
           categoryId: category.id,
           brandId: brand.id,
           images: {
-            create: images.map((url, i) => ({
-              url,
-              alt: `${name} image ${i + 1}`,
-              sortOrder: i,
-              isPrimary: i === 0,
-            })),
+            create: [{ url: PRODUCT_PHOTOS[name], alt: name, sortOrder: 0, isPrimary: true }],
           },
           variants: {
             create: [
