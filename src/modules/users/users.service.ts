@@ -1,5 +1,6 @@
 import {
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -19,12 +20,34 @@ export class UsersService {
     private readonly activityLogs: ActivityLogsService,
   ) {}
 
+  // SUPER_ADMIN bypasses every permission check, so granting it is a privilege
+  // escalation unless the actor is already a SUPER_ADMIN. Any ADMIN has
+  // users:create/users:update, so without this they could promote themselves.
+  private async assertCanAssignRole(
+    actorId: string | undefined,
+    role: { name: string },
+  ) {
+    if (role.name !== 'SUPER_ADMIN') return;
+    const actor = actorId
+      ? await this.prisma.user.findUnique({
+          where: { id: actorId },
+          include: { role: true },
+        })
+      : null;
+    if (actor?.role?.name !== 'SUPER_ADMIN') {
+      throw new ForbiddenException(
+        'Only a super admin can assign the super admin role',
+      );
+    }
+  }
+
   async create(dto: CreateUserDto, actorId?: string) {
     const exists = await this.prisma.user.findUnique({ where: { email: dto.email.toLowerCase() } });
     if (exists) throw new ConflictException('Email already exists');
 
     const role = await this.prisma.role.findUnique({ where: { id: dto.roleId } });
     if (!role) throw new NotFoundException('Role not found');
+    await this.assertCanAssignRole(actorId, role);
 
     const user = await this.prisma.user.create({
       data: {
@@ -105,6 +128,7 @@ export class UsersService {
     if (dto.roleId) {
       const role = await this.prisma.role.findUnique({ where: { id: dto.roleId } });
       if (!role) throw new NotFoundException('Role not found');
+      await this.assertCanAssignRole(actorId, role);
     }
 
     const user = await this.prisma.user.update({
