@@ -41,13 +41,13 @@ npm install
 Sparquill Shop uses **PostgreSQL** via Prisma. Your `.env` should point at a real `psql` database:
 
 ```bash
-DATABASE_URL=postgresql://postgres:root@127.0.0.1:5432/novacart?schema=public
+DATABASE_URL=postgresql://postgres:root@127.0.0.1:5432/sparquill_shop?schema=public
 ```
 
 Create the database if needed:
 
 ```bash
-PGPASSWORD=root psql -h 127.0.0.1 -U postgres -c "CREATE DATABASE novacart;"
+PGPASSWORD=root psql -h 127.0.0.1 -U postgres -c "CREATE DATABASE sparquill_shop;"
 ```
 
 Or start a local Postgres container:

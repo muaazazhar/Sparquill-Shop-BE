@@ -1,18 +1,18 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: novacart-postgres
+    container_name: sparquill-shop-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: novacart
+      POSTGRES_DB: sparquill_shop
     ports:
       - '5432:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres -d novacart']
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d sparquill_shop']
       interval: 10s
       timeout: 5s
       retries: 5
@@ -31,10 +31,10 @@ services:
       APP_NAME: Sparquill Shop
       APP_URL: http://localhost:3000
       API_PREFIX: api/v1
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/novacart?schema=public
-      JWT_SECRET: novacart-docker-jwt-secret-change-me-32chars
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/sparquill_shop?schema=public
+      JWT_SECRET: sparquill-shop-docker-jwt-secret-change-me-32chars
       JWT_EXPIRES_IN: 15m
-      JWT_REFRESH_SECRET: novacart-docker-refresh-secret-change-me-32
+      JWT_REFRESH_SECRET: sparquill-shop-docker-refresh-secret-change-me-32
       JWT_REFRESH_EXPIRES_IN: 7d
       THROTTLE_TTL: 60
       THROTTLE_LIMIT: 100
